@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Pos.Modules.Workflow</RootNamespace>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Pos.Core\Pos.Core.csproj" />
+    <ProjectReference Include="..\Pos.Toolkit\Pos.Toolkit.csproj" />
+  </ItemGroup>
+
+  <Target Name="DeployToApp" AfterTargets="Build">
+    <PropertyGroup>
+      <AppOut>$(MSBuildThisFileDirectory)..\Pos.App\bin\$(Configuration)\$(TargetFramework)</AppOut>
+    </PropertyGroup>
+    <MakeDir Directories="$(AppOut)\Modules\$(AssemblyName)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(AppOut)\Modules\$(AssemblyName)" />
+  </Target>
+
+</Project>

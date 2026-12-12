@@ -1,0 +1,50 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build solution (net471, WPF)
+        run: dotnet build src/AroniumPOS.sln -c Release
+
+      - name: Run tests (net471 — full repository suite)
+        run: dotnet test src/Pos.Tests/Pos.Tests.csproj -c Release -f net471 --no-build --nologo
+
+      - name: Package portable app (exe + Modules)
+        shell: pwsh
+        run: |
+          $app = "src/Pos.App/bin/Release/net471"
+          $out = "dist/AroniumPOS"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          Copy-Item "$app/*" $out -Recurse -Force
+          Get-ChildItem "$out/Modules" -Recurse -Filter *.pdb | Remove-Item -ErrorAction SilentlyContinue
+          Get-ChildItem "$out" -Filter *.pdb -ErrorAction SilentlyContinue | Remove-Item -ErrorAction SilentlyContinue
+          Compress-Archive -Path "$out/*" -DestinationPath "AroniumPOS-${{ github.sha }}.zip" -Force
+
+      - name: Upload artifact (exe package)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AroniumPOS-exe
+          path: dist/AroniumPOS/
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: AroniumPOS-*.zip
+          generate_release_notes: true

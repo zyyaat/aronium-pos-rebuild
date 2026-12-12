@@ -1,0 +1,25 @@
+<Window x:Class="Pos.Modules.Stock.HistoryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="720" Height="480" FlowDirection="RightToLeft"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource WindowBackgroundBrush}">
+    <DockPanel Margin="16">
+        <Button DockPanel.Dock="Bottom" Content="إغلاق" Style="{StaticResource GhostButtonStyle}" Padding="18,8"
+                HorizontalAlignment="Center" Margin="0,12,0,0" Click="OnClose"/>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock x:Name="HeaderText" Style="{StaticResource TitleTextStyle}"/>
+            <TextBlock x:Name="SubText" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,10"
+                       Text="آخر 90 يوم عمل — العمود الأول هو تاريخ يوم العمل الخاص بالحركة، لا التاريخ الميلادي الفعلي"/>
+        </StackPanel>
+        <DataGrid x:Name="Grid">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="يوم العمل" Binding="{Binding BusinessDate, StringFormat={}{0:yyyy-MM-dd}}" Width="110"/>
+                <DataGridTextColumn Header="النوع" Binding="{Binding TypeName}" Width="90"/>
+                <DataGridTextColumn Header="الكمية" Binding="{Binding Qty, StringFormat={}{0:+0.###;-0.###;0}}" Width="90"/>
+                <DataGridTextColumn Header="الفاتورة" Binding="{Binding OrderId}" Width="80"/>
+                <DataGridTextColumn Header="الوقت الفعلي" Binding="{Binding DateCreated, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="140"/>
+                <DataGridTextColumn Header="ملاحظة" Binding="{Binding Note}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,50 @@
+<Window x:Class="Pos.Modules.Products.ProductDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="صنف" Width="480" Height="520" FlowDirection="RightToLeft"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource WindowBackgroundBrush}"
+        ResizeMode="NoResize">
+    <StackPanel Margin="16">
+        <TextBlock Text="اسم الصنف" Style="{StaticResource FieldLabelStyle}"/>
+        <TextBox x:Name="NameBox"/>
+        <TextBlock Text="الباركود" Style="{StaticResource FieldLabelStyle}"/>
+        <TextBox x:Name="BarcodeBox"/>
+        <Grid Margin="0,0,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="سعر البيع (شامل الضريبة)" Style="{StaticResource FieldLabelStyle}"/>
+                <TextBox x:Name="PriceBox"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="تكلفة الشراء" Style="{StaticResource FieldLabelStyle}"/>
+                <TextBox x:Name="CostBox"/>
+            </StackPanel>
+        </Grid>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="نسبة ض.ق.م % (متضمنة في السعر)" Style="{StaticResource FieldLabelStyle}"/>
+                <TextBox x:Name="TaxBox" Text="14"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="الوحدة" Style="{StaticResource FieldLabelStyle}"/>
+                <TextBox x:Name="UnitBox" Text="قطعة"/>
+            </StackPanel>
+        </Grid>
+        <TextBlock Text="التصنيف" Style="{StaticResource FieldLabelStyle}"/>
+        <ComboBox x:Name="CategoryBox" DisplayMemberPath="Name"/>
+        <CheckBox x:Name="ActiveBox" Content="نشط ومتاح للبيع" IsChecked="True"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0">
+            <Button Content="حفظ" Style="{StaticResource PrimaryButtonStyle}" Padding="26,9" Click="OnSave"/>
+            <Button Content="إلغاء" Style="{StaticResource GhostButtonStyle}" Padding="20,9" Margin="10,0,0,0" Click="OnCancel"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

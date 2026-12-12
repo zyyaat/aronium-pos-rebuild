@@ -1,0 +1,67 @@
+<UserControl x:Class="Pos.Modules.Workflow.WorkflowView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,4,0">
+        <StackPanel MaxWidth="860" HorizontalAlignment="Left">
+
+            <TextBlock Text="سير العمل — بداية يوم العمل" Style="{StaticResource TitleTextStyle}" Margin="0,0,0,12"/>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="إعداد ساعة بداية يوم العمل" FontSize="15" FontWeight="SemiBold"/>
+                    <TextBlock Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,6,0,10"
+                               Text="حدّد الساعة التي يبدأ عندها يوم عمل جديد. مثلاً 7:00 يعني أن العملية التي تتم في الساعة 01:30 فجراً تُحسب على يوم عمل الأمس — الفواتير، الخزنة، المخزون والتقارير كلها تحترم هذا الإعداد تلقائياً."/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="بداية يوم العمل عند الساعة:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <ComboBox ItemsSource="{Binding Hours}" SelectedItem="{Binding SelectedHour}" Width="110" FontSize="15"/>
+                        <Button Content="حفظ وتطبيق" Style="{StaticResource PrimaryButtonStyle}" Margin="14,0,0,0"
+                                Command="{Binding SaveCommand}"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding ExampleText}" FontSize="12" Foreground="{StaticResource AccentDarkBrush}"
+                               Margin="0,10,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="يوم العمل الحالي" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBlock Text="{Binding BusinessDayText}" FontSize="20" FontWeight="Bold"
+                                   Foreground="{StaticResource AccentDarkBrush}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="بداية اليوم المضبوطة" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBlock Text="{Binding StartHourText}" FontSize="20" FontWeight="Bold"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="آخر يوم مقفول" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBlock Text="{Binding LastClosedText}" FontSize="20" FontWeight="Bold"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="كيف يعمل النظام؟" FontSize="15" FontWeight="SemiBold"/>
+                    <TextBlock Foreground="{StaticResource TextBrush}" TextWrapping="Wrap" Margin="0,8,0,0"
+                               Text="• يوم العمل ليس اليوم الميلادي بالضرورة؛ إنه الفترة من ساعة البداية حتى ساعة بداية اليوم التالي."/>
+                    <TextBlock Foreground="{StaticResource TextBrush}" TextWrapping="Wrap"
+                               Text="• كل فاتورة أو حركة مخزون تُخزَّن معها تسمية يوم العمل، والتقارير تُبنى على هذه التسمية لا على الوقت الفعلي."/>
+                    <TextBlock Foreground="{StaticResource TextBrush}" TextWrapping="Wrap"
+                               Text="• تقرير Z (من زر إغلاق يوم العمل في الشريط العلوي أو شاشة التقارير) يجمع حركات يوم العمل كاملاً مهما تعدى الليل."/>
+                    <TextBlock Foreground="{StaticResource TextBrush}" TextWrapping="Wrap"
+                               Text="• تسلسل أرقام الفواتير يبدأ من جديد مع كل يوم عمل."/>
+                    <TextBlock Foreground="{StaticResource TextBrush}" TextWrapping="Wrap"
+                               Text="• تغيير الساعة يسري فوراً على كل الشاشات المفتوحة دون إعادة تشغيل."/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
